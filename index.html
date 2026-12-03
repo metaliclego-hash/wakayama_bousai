@@ -2615,7 +2615,7 @@ function onOri(e){
   if(typeof e.webkitCompassHeading=="number")h=e.webkitCompassHeading;
   else if(e.absolute&&e.alpha!=null)h=(360-e.alpha)%360;
   if(h==null)return;
-  if(heading==null||Math.abs(((h-heading+540)%360)-180)>2){heading=h;draw()}
+  if(heading==null||Math.abs(((h-heading+540)%360)-180)>2){heading=h;$("cbtn").hidden=true;draw()}
 }
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
 if("ondeviceorientationabsolute" in window)window.addEventListener("deviceorientationabsolute",onOri);
