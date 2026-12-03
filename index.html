@@ -2545,13 +2545,18 @@ const map=L.map("map",{zoomControl:true,attributionControl:true,zoomSnap:0.25}).
 L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
   {maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>'}).addTo(map);
 
-// すべての防火水槽を小さな赤丸で表示（数が多いのでcanvasで描く）
+// すべての防火水槽を赤丸で表示（数が多いのでcanvasで描く）。縮小すると丸も小さくする
 const allRenderer=L.canvas({padding:0.5});
-PTS.forEach(p=>L.circleMarker([p.lat,p.lng],{renderer:allRenderer,radius:16,color:"#fff",weight:3,fillColor:"#d7261e",fillOpacity:.85})
+const dotSize=z=>z>=15?[16,3]:z>=14?[11,2.5]:z>=13?[7,2]:z>=12?[5,1.5]:[3.5,1];
+const dots=PTS.map(p=>L.circleMarker([p.lat,p.lng],{renderer:allRenderer,radius:16,color:"#fff",weight:3,fillColor:"#d7261e",fillOpacity:.85})
   .bindPopup(()=>`<b>防火水槽</b><br>${esc(p.name)}${p.cap?`（${esc(p.cap)}㎥）`:""}`+
     (me?`<br>${fmt(dist(me,p))}・${dir16(bear(me,p))}`:"")+
     `<br><a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">ここまでの道を見る</a>`)
   .addTo(map));
+let lastDot="";
+function sizeDots(){const [r,w]=dotSize(map.getZoom());if(lastDot===r+","+w)return;lastDot=r+","+w;
+  dots.forEach(d=>{d.setRadius(r);d.setStyle({weight:w})})}
+map.on("zoomend",sizeDots);sizeDots();
 
 let me=null,meMk=null,pins=[],near=[],heading=null,lastKey="",userMoved=0;
 map.on("dragstart zoomstart",e=>{if(e.originalEvent||e.type=="dragstart")userMoved=Date.now()});
