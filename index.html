@@ -2542,7 +2542,7 @@ L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
 
 // すべての防火水槽を小さな赤丸で表示（数が多いのでcanvasで描く）
 const allRenderer=L.canvas({padding:0.5});
-PTS.forEach(p=>L.circleMarker([p.lat,p.lng],{renderer:allRenderer,radius:7,color:"#fff",weight:2,fillColor:"#d7261e",fillOpacity:.85})
+PTS.forEach(p=>L.circleMarker([p.lat,p.lng],{renderer:allRenderer,radius:16,color:"#fff",weight:3,fillColor:"#d7261e",fillOpacity:.85})
   .bindPopup(()=>`<b>防火水槽</b><br>${esc(p.name)}${p.cap?`（${esc(p.cap)}㎥）`:""}`+
     (me?`<br>${fmt(dist(me,p))}・${dir16(bear(me,p))}`:"")+
     `<br><a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">ここまでの道を見る</a>`)
